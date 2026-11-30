@@ -32,18 +32,6 @@
             <field name="partner_id"/>
             <field name="membership_status"/>
 
-            <filter name="active_members"
-                    string="Active Members"
-                    domain="[('membership_status', '=', 'active')]"/>
-
-            <filter name="pending_members"
-                    string="Pending Payment"
-                    domain="[('membership_status', '=', 'pending')]"/>
-
-            <filter name="expired_members"
-                    string="Expired Memberships"
-                    domain="[('membership_status', '=', 'expired')]"/>
-
             <group expand="0" string="Group By">
                 <filter name="education"
                         string="Education Level"
