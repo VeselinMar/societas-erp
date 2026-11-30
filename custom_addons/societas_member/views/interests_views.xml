@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="societas_interest_list_view" model="ir.ui.view">
+        <field name="name">societas.interest.list</field>
+        <field name="model">societas.interest</field>
+        <field name="arch" type="xml">
+            <list string="Interests">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="societas_interest_form_view" model="ir.ui.view">
+        <field name="name">societas.interest.form</field>
+        <field name="model">societas.interest</field>
+        <field name="arch" type="xml">
+            <form string="Interest">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="societas_interest_action" model="ir.actions.act_window">
+        <field name="name">Interests</field>
+        <field name="res_model">societas.interest</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

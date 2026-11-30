@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="societas_skill_list_view" model="ir.ui.view">
+        <field name="name">societas.skill.list</field>
+        <field name="model">societas.skill</field>
+        <field name="arch" type="xml">
+            <list string="Skills">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="societas_skill_form_view" model="ir.ui.view">
+        <field name="name">societas.skill.form</field>
+        <field name="model">societas.skill</field>
+        <field name="arch" type="xml">
+            <form string="Skill">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="societas_skill_action" model="ir.actions.act_window">
+        <field name="name">Skills</field>
+        <field name="res_model">societas.skill</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

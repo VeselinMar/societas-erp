@@ -1,17 +1,98 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
+
+    <!-- Root -->
     <menuitem
         id="societas_root_menu"
         name="Societas"
         sequence="10"
+        groups="base.group_user"
     />
 
+    <!-- Members -->
     <menuitem
         id="societas_members_menu"
         name="Members"
         parent="societas_root_menu"
         action="societas_member_action"
         sequence="10"
+        groups="base.group_system,group_societas_hr,group_societas_finance,group_societas_board"
     />
+
+    <!-- Finance -->
+    <menuitem
+        id="societas_finance_menu"
+        name="Finance"
+        parent="societas_root_menu"
+        sequence="20"
+        groups="group_societas_finance"
+    />
+
+    <menuitem
+        id="societas_payments_menu"
+        name="Membership Payments"
+        parent="societas_finance_menu"
+        action="societas_membership_payment_action"
+        sequence="10"
+    />
+
+    <!-- Organization -->
+    <menuitem
+        id="societas_organization_menu"
+        name="Organization"
+        parent="societas_root_menu"
+        sequence="30"
+        groups="group_societas_hr,group_societas_board"
+    />
+
+    <menuitem
+        id="societas_boards_menu"
+        name="Boards"
+        parent="societas_organization_menu"
+        action="societas_board_action"
+        sequence="10"
+    />
+
+    <menuitem
+        id="societas_departments_menu"
+        name="Departments"
+        parent="societas_organization_menu"
+        action="societas_department_action"
+        sequence="20"
+        groups="group_societas_hr"
+    />
+
+    <!-- Configuration -->
+    <menuitem
+        id="societas_configuration_menu"
+        name="Configuration"
+        parent="societas_root_menu"
+        sequence="90"
+        groups="group_societas_hr"
+    />
+
+    <menuitem
+        id="societas_membership_types_menu"
+        name="Membership Types"
+        parent="societas_configuration_menu"
+        action="societas_membership_type_action"
+        sequence="10"
+    />
+
+    <menuitem
+        id="societas_skills_menu"
+        name="Skills"
+        parent="societas_configuration_menu"
+        action="societas_skill_action"
+        sequence="20"
+    />
+
+    <menuitem
+        id="societas_interests_menu"
+        name="Interests"
+        parent="societas_configuration_menu"
+        action="societas_interest_action"
+        sequence="30"
+    />
+
 </odoo>

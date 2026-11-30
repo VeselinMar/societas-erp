@@ -12,9 +12,16 @@
     'data': [
         "security/security_groups.xml",
         "security/ir.model.access.csv",
-        
-        "views/member_views.xml",
-        "views/menu_views.xml",
+
+        'views/member_views.xml',
+        'views/membership_type_views.xml',
+        'views/membership_period_views.xml',
+        'views/membership_payment_views.xml',
+        'views/board_views.xml',
+        'views/department_views.xml',
+        'views/skills_views.xml',
+        'views/interests_views.xml',
+        'views/menu_views.xml',
         ],
 
     'depends': [

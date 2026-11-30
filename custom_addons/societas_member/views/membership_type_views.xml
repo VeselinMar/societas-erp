@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="societas_membership_type_list_view" model="ir.ui.view">
+        <field name="name">societas.membership.type.list</field>
+        <field name="model">societas.membership_type</field>
+        <field name="arch" type="xml">
+            <list string="Membership Types">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="annual_fee"/>
+                <field name="currency_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="societas_membership_type_form_view" model="ir.ui.view">
+        <field name="name">societas.membership.type.form</field>
+        <field name="model">societas.membership_type</field>
+        <field name="arch" type="xml">
+            <form string="Membership Type">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="annual_fee"/>
+                        <field name="currency_id"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="societas_membership_type_action" model="ir.actions.act_window">
+        <field name="name">Membership Types</field>
+        <field name="res_model">societas.membership_type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>
