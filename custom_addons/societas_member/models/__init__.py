@@ -1,11 +1,11 @@
-# -*- coding: utf-8 -*-
 from . import (
     member,
     membership_type,
+    membership_period,
+    membership_payment,
     skills,
     interests,
     department,
-    membership_period,
     board,
     board_position,
 )

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo> <record id="group_societas_hr" model="res.groups"> <field name="name">Societas HR</field> <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/> </record>
+
+<record id="group_societas_finance" model="res.groups">
+    <field name="name">Societas Finance</field>
+    <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+</record>
+
+<record id="group_societas_board" model="res.groups">
+    <field name="name">Societas Board</field>
+    <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+</record>
+
+
+</odoo>

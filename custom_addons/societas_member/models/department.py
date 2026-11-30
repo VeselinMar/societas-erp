@@ -1,12 +1,12 @@
 from odoo import fields, models
 
+
 class SocietasDepartment(models.Model):
     _name = "societas.department"
     _description = "Department"
+    _order = "name"
 
-    name = fields.Char(
-        required=True
-    )
+    name = fields.Char(required=True)
 
     description = fields.Text()
 
@@ -14,3 +14,5 @@ class SocietasDepartment(models.Model):
         "societas.member",
         string="Members",
     )
+
+    active = fields.Boolean(default=True)

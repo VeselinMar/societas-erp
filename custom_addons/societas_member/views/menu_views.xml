@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+    <menuitem
+        id="societas_root_menu"
+        name="Societas"
+        sequence="10"
+    />
+
+    <menuitem
+        id="societas_members_menu"
+        name="Members"
+        parent="societas_root_menu"
+        action="societas_member_action"
+        sequence="10"
+    />
+</odoo>

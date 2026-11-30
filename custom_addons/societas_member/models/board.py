@@ -12,3 +12,9 @@ class Board(models.Model):
     ], required=True)
 
     active = fields.Boolean(default=True)
+
+    position_ids = fields.One2many(
+        "societas.board.position",
+        "board_id",
+        string="Positions",
+    )
