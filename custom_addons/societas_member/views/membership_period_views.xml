@@ -1,3 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
 <record id="societas_membership_period_form_view" model="ir.ui.view">
     <field name="name">societas.membership.period.form</field>
     <field name="model">societas.membership_period</field>
