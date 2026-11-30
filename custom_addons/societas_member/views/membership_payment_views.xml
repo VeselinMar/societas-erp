@@ -2,61 +2,69 @@
 
 <odoo>
 
-<!-- Membership Payment List -->
-<record id="societas_membership_payment_list_view" model="ir.ui.view">
-    <field name="name">societas.membership.payment.list</field>
-    <field name="model">societas.membership.payment</field>
-    <field name="arch" type="xml">
-        <list>
-            <field name="member_id"/>
-            <field name="membership_period_id"/>
-            <field name="payment_year"/>
-            <field name="payment_date"/>
-            <field name="amount"/>
-            <field name="state"/>
-        </list>
-    </field>
-</record>
+    <!-- Membership Payment List -->
+    <record id="societas_membership_payment_list_view" model="ir.ui.view">
+        <field name="name">societas.membership.payment.list</field>
+        <field name="model">societas.membership.payment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="member_id"/>
+                <field name="membership_period_id"/>
+                <field name="payment_year"/>
+                <field name="payment_date"/>
+                <field name="expected_amount"/>
+                <field name="amount"/>
+                <field name="currency_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
 
-<!-- Membership Payment Form -->
-<record id="societas_membership_payment_form_view" model="ir.ui.view">
-    <field name="name">societas.membership.payment.form</field>
-    <field name="model">societas.membership.payment</field>
-    <field name="arch" type="xml">
-        <form>
-            <sheet>
 
-                <div class="oe_title">
-                    <h1>
-                        Membership Payment
-                    </h1>
-                </div>
+    <!-- Membership Payment Form -->
+    <record id="societas_membership_payment_form_view" model="ir.ui.view">
+        <field name="name">societas.membership.payment.form</field>
+        <field name="model">societas.membership.payment</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
 
-                <group>
-                    <group string="Payment Information">
-                        <field name="member_id"/>
-                        <field name="membership_period_id"/>
-                        <field name="payment_year"/>
+                    <div class="oe_title">
+                        <h1>
+                            Membership Payment
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Payment Information">
+                            <field name="member_id"/>
+                            <field name="membership_period_id"/>
+                            <field name="payment_year"/>
+                            <field name="payment_date"/>
+                        </group>
+
+                        <group string="Financial Information">
+                            <field name="currency_id"/>
+                            <field name="expected_amount" readonly="1"/>
+                            <field name="amount"/>
+                            <field name="state"/>
+                        </group>
                     </group>
 
-                    <group string="Financial Information">
-                        <field name="amount"/>
-                        <field name="payment_date"/>
-                        <field name="state"/>
-                    </group>
-                </group>
+                </sheet>
 
-            </sheet>
-        </form>
-    </field>
-</record>
+                <chatter/>
+            </form>
+        </field>
+    </record>
 
-<!-- Action -->
-<record id="societas_membership_payment_action" model="ir.actions.act_window">
-    <field name="name">Membership Payments</field>
-    <field name="res_model">societas.membership.payment</field>
-    <field name="view_mode">list,form</field>
-</record>
 
+    <!-- Action -->
+    <record id="societas_membership_payment_action"
+            model="ir.actions.act_window">
+        <field name="name">Membership Payments</field>
+        <field name="res_model">societas.membership.payment</field>
+        <field name="view_mode">list,form</field>
+    </record>
 
 </odoo>

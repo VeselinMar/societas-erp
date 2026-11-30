@@ -5,10 +5,12 @@ from odoo.exceptions import ValidationError
 class MembershipPayment(models.Model):
     _name = "societas.membership.payment"
     _description = "Membership Payment"
+    _inherit = ["mail.thread"]
     _order = "payment_date desc"
 
     member_id = fields.Many2one(
         "societas.member",
+        string="Member",
         required=True,
         ondelete="restrict",
         index=True,
@@ -16,35 +18,53 @@ class MembershipPayment(models.Model):
 
     membership_period_id = fields.Many2one(
         "societas.membership_period",
+        string="Membership Period",
         required=True,
         ondelete="restrict",
     )
 
     payment_year = fields.Integer(
+        string="Payment Year",
         required=True,
         default=lambda self: fields.Date.today().year,
         index=True,
     )
 
     payment_date = fields.Date(
+        string="Payment Date",
         required=True,
         default=fields.Date.today,
     )
 
-    amount = fields.Monetary(
-        required=True,
-        currency_field="currency_id",
-    )
-
     currency_id = fields.Many2one(
         "res.currency",
+        string="Currency",
         default=lambda self: self.env.company.currency_id,
         required=True,
     )
 
+    amount = fields.Monetary(
+        string="Paid Amount",
+        required=True,
+        currency_field="currency_id",
+    )
+
     expected_amount = fields.Monetary(
+        string="Expected Amount",
         compute="_compute_expected_amount",
         currency_field="currency_id",
+    )
+
+    state = fields.Selection(
+        [
+            ("pending", "Pending"),
+            ("paid", "Paid"),
+            ("cancelled", "Cancelled"),
+        ],
+        string="Payment Status",
+        default="pending",
+        required=True,
+        tracking=True,
     )
 
     @api.depends(
@@ -62,7 +82,6 @@ class MembershipPayment(models.Model):
 
             if payment.payment_year == period.start_date.year:
                 months = 13 - period.start_date.month
-
                 payment.expected_amount = (
                     period.annual_fee * months / 12
                 )
