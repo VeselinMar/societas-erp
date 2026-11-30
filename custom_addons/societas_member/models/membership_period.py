@@ -30,6 +30,11 @@ class MembershipPeriod(models.Model):
         required=True,
     )
 
+    active = fields.Boolean(
+        compute='_compute_active',
+        store=True,
+    )
+
     currency_id = fields.Many2one(
         "res.currency",
         default=lambda self: self.env.company.currency_id,
@@ -83,3 +88,17 @@ class MembershipPeriod(models.Model):
                 raise ValidationError(
                     "A member cannot have overlapping membership periods."
                 )
+
+    @api.depends("start_date", "end_date")
+    def _compute_active(self):
+        today = fields.Date.today()
+
+        for record in self:
+            record.active = bool(
+                record.start_date
+                and record.start_date <= today
+                and (
+                    not record.end_date
+                    or record.end_date >= today
+                )
+            )
